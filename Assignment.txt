@@ -1,0 +1,30 @@
+Q1. Longest Substring Without Repeating Characters.
+statement:- Given a string s, return the length of the longest substring that contains no repeating characters.
+
+A substring is a contiguous sequence of characters within the string.
+Examples:
+
+s = "abcabcbb" → Output: 3
+Explanation: The longest substring without repeating characters is "abc".
+s = "bbbbb" → Output: 1
+Explanation: The longest substring is "b".
+s = "pwwkew" → Output: 3
+Explanation: The longest substring is "wke" (note that "pwke" is not a substring due to discontinuity).
+s = "" → Output: 0
+
+Constraints:
+
+0 ≤ len(s) ≤ 10^5
+s can contain any ASCII characters.
+
+Understand the goal: You need the length of the longest contiguous segment of s where all characters are unique.
+Use Sliding Window:
+
+Maintain two pointers: left (start of window) and right (end of window).
+Use a set or hashmap to track characters in the current window.
+Expand right. If a duplicate appears, shrink from left until the window is valid (no duplicates).
+
+
+Track the best answer: At each step, update the max window size found so far.
+Time Complexity: O(n) — each character is visited at most twice (entering and leaving the window).
+Space Complexity: O(min(n, k)) — k is the character set size (e.g., 26 for lowercase, 128 for ASCII).
